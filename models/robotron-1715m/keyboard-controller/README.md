@@ -205,7 +205,7 @@ sources. Compatible revisions belong in the museum source manifests.
 
 Digital comparisons and specimen evidence collection are documented in the
 museum's [status guide](https://github.com/ddanila/dac/blob/main/docs/robotron/keyboard-controller-progress.md)
-and [verification guide](https://github.com/ddanila/dac/blob/main/docs/robotron/keyboard-controller-verification.md). Logical reference agreement does not
+and [controller plan](https://github.com/ddanila/dac/blob/main/docs/robotron/keyboard-controller-plan.md). Logical reference agreement does not
 qualify analog behavior, exact CPU cycle timing or specimen firmware.
 
 ### Populated reference assembly
