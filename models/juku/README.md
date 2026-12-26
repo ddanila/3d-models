@@ -89,3 +89,31 @@ openscad-nightly \
     -o bottom-case/projection-xy.dxf \
     bottom-case/projection-xy.scad
 ```
+
+## Museum assembly
+
+The [web exporter](scripts/export-web.py) uses the committed STL files and the
+[Juku keyboard contact map](https://github.com/ddanila/dac-emulation/blob/5677157c36e15a5245727d66d2f091ab26df6802/machines/juku/keyboards.json).
+Run from this directory with Python 3.12 and the DAC checkout alongside
+`3d-models`. The output uses metres and Y up. DAC draws the bilingual legends
+from the contact metadata. Both Shift caps close the same contact.
+
+```sh
+uv run --with trimesh==5.2.6 --with numpy==2.5.5 --with fast-simplification==0.2.0 \
+  scripts/export-web.py ../../../dac/public/emulator/juku-keyboards.json \
+  ../../../dac/public/models/juku/juku.glb
+```
+
+The upper shell measures 352 × 295 mm in CAD. Centre the 340 × 290 mm base
+under it, place the feet on the mounting holes and use the 41 mm rise over
+152 mm for the keyboard slope. The measured row openings and 17 mm cap
+allow an 18 mm horizontal pitch. The [keyboard close-up](https://arvutikogu.weebly.com/juku.html)
+shows the stagger, wide keys, bilingual legends and E5101 badge. The
+[owner photographs and survey](https://github.com/ddanila/8080-cosim/tree/c5f8f766183b29f5dbaecdebeee638d71b624d95/ref/photos/juku-pcb-2)
+show the connector order, rear Reset and video socket. See
+`PXL_20260519_201953688.jpg` for the reset end and
+`x3-bracket-face-20260722.jpg` for X3 beside X4.
+
+The base alignment, cap travel, wide cap profiles, colours and connector
+spacing are visual estimates. Socket faces are simplified. The assembly
+does not establish fit on a particular specimen or model the electronics.
