@@ -135,3 +135,8 @@ to the footprint origin before rotation about +Y. Use the component and
 solder mosaics from the same revision's docs/photo-registration directory
 in the same 310 × 266 mm frame. The board sits approximately 21 mm from
 the shell's left edge. Component heights and wire paths are illustrative.
+
+For each DIP centre the exporter applies the board-to-panorama transform
+and inverts each original-to-panorama transform. It selects the component
+and solder tiles with the most clearance from the image edges. The links
+use all 21 grid photographs retained in the source repository's Git LFS.
