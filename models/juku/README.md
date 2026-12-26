@@ -117,3 +117,21 @@ show the connector order, rear Reset and video socket. See
 The base alignment, cap travel, wide cap profiles, colours and connector
 spacing are visual estimates. Socket faces are simplified. The assembly
 does not establish fit on a particular specimen or model the electronics.
+
+## Processor module 7.102.158
+
+Export the component placements separately for the museum's removable top
+assembly. From this directory with sibling checkouts, use Python 3.
+
+```sh
+python3 scripts/export-board.py ../../../8080-cosim/kicad/juku.kicad_pcb > ../../../dac/src/juku-board.json
+```
+
+The [source board](https://github.com/ddanila/8080-cosim/blob/c5f8f766183b29f5dbaecdebeee638d71b624d95/kicad/juku.kicad_pcb)
+uses KiCad's tab-indented serialization. The exporter checks the 324
+footprints and the empty ROM and DRAM rows. Coordinates are millimetres
+from the rear left, with +z towards the typist. Pad centres are relative
+to the footprint origin before rotation about +Y. Use the component and
+solder mosaics from the same revision's docs/photo-registration directory
+in the same 310 × 266 mm frame. The board sits approximately 21 mm from
+the shell's left edge. Component heights and wire paths are illustrative.
